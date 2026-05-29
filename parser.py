@@ -11,51 +11,43 @@ last_point = 0
 three_pointer = 0
 four_pointer = 0
 
-string_ = ""
+_string = ""
 for char in txt.read():
     counter += 1
-    if char == "\n":
-        print("linebreak")
-    if char == "." and point_counter == 3 and counter != last_point + 2:
-        point_counter +=1
-        three_pointer += 1
-        # go to last point, select the six characters before it and introduce a line break
-        print("that was a three pointer folks!")
-        trustring_ = ""
-        for str_char in string_:
-            if str_char == ".":
-                all_sentences.append(trustring_)
-                trustring_ = ""
-            else:
-                trustring_ = trustring_ + str_char
-    elif char == "." and point_counter == 0:
-        point_counter +=1
-        last_point = counter
-    elif char == "." and point_counter == 1 and counter == last_point +2:
-        point_counter +=1
-        last_point = counter
-    elif char == "." and point_counter == 1 and counter != last_point +2:
-        for str_char in string_:
-            if str_char == ".":
-                all_sentences.append(trustring_)
-                trustring_ = ""
-            else:
-                trustring_ = trustring_ + str_char
-    elif char == "." and point_counter == 2 and counter == last_point + 2:
-        point_counter +=1
-        last_point = counter
-    elif char == "." and point_counter == 3 and counter == last_point + 2:
-        point_counter +=1
+    _string += char
+    if "\n" in _string:
+        _string = ""
+    if len(_string) < 7:
+        continue
+    potential = _string[-7:]
+    if potential == ". . . .":
+        _string = _string[:-7]
+        all_sentences.append(_string)
+        _string = ""
         four_pointer += 1
-        print("that was a four pointer folks!")
-        string_ = string_[:-6]
-        all_sentences.append(string_)
-    elif char == ".":
-        last_point = 0
-        point_counter = 0
-        string_ = string_ + char
+    elif potential[:-2] == ". . .":
+        _string = _string[:-7]
+        all_sentences.append(_string)
+        _string = potential[-2:]
+        three_pointer +=1
+    elif "." not in potential and "." in _string:
+        _string = _string[:-8]
+        all_sentences.append(_string)
+        _string = potential
+        print("point")
 
 txt.close()
 
 print(three_pointer, " ", four_pointer)
 print(all_sentences)
+
+f = open("tchekov_parsed.txt", "w")
+for sentence in all_sentences:
+    sentence = sentence.strip()
+    if sentence[0] == '"': sentence = sentence[1:]
+    f.write(sentence)
+    f.write("\n") 
+
+f.close()
+
+#now that I did the parser I can move on to translating the text
