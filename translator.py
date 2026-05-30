@@ -1,11 +1,19 @@
+import asyncio
 from googletrans import LANGUAGES
 from googletrans import Translator
 
-for lang_code, lang_name in LANGUAGES.items():
-    print(f"{lang_code}: {lang_name}")
+async def translate_text(to_be_translated):
+    async with Translator() as translator:
+        result = await translator.translate(to_be_translated, dest="ru", src="en")
+        return result.text
 
-translator = Translator()
+results = open("tchekov_translated.txt", "w")
+text = open("tchekov_parsed.txt", "r")
 
-text = "hello, how are you?"
-translated_text = translator.translate(text=text, dest="ru", src="en").text
-print(translated_text)
+for sentence in text:
+    print(sentence)
+    results.write(asyncio.run(translate_text(sentence)))
+    results.write("\n")
+
+results.close()
+text.close()
