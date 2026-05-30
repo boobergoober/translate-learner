@@ -8,5 +8,7 @@ deactivate
 
 # DOWNLOAD:
 > .venv
-> pip install libretranslate
-> libretranslate --load-only ru, en, fr [other languages...]
+> pip install googletrans
+
+# SCRIPTS
+There are really only three scripts. One to parse through the original text, a second one to translate the parsed text, and a last one to make the translated and parsed game readable in a gameified way
