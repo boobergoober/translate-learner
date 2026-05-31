@@ -24,10 +24,10 @@ for line in translated:
     translated_l.append(line)
 
 for number in list:
-    inp = input(f"this is the russian sentence: \n {translated_l[number]}")
+    inp = input(f"this is the russian sentence: \n {parsed_l[number]}")
     if inp == "S" or inp == "n" or inp == "s" or inp == "stop" or inp == "N":
         break
-    inp = input(f"this is the english sentence: \n {parsed_l[number]}")
+    inp = input(f"this is the english sentence: \n {translated_l[number]}")
     if inp == "S" or inp == "n" or inp == "s" or inp == "stop" or inp == "N":
         break
 
