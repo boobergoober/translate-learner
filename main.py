@@ -88,7 +88,8 @@ class MainWindow(QMainWindow):
 
     def createfirstwindow(self):
         midget = QWidget()
-        label = QLabel("Text") # Text
+        label = QLabel("To read text out loud select it with your mouse and click anywhere on the window")
+        label.setWordWrap(True)
         label.setAlignment(Qt.AlignCenter)
         hLayout = QHBoxLayout()
         self.first_button = QPushButton("profile 1") 
@@ -108,13 +109,17 @@ class MainWindow(QMainWindow):
 
         self.sentenceLabel = QLabel(return_russian())
         self.sentenceLabel.setAlignment(Qt.AlignCenter)
+        self.sentenceLabel.setWordWrap(True)
+        self.sentenceLabel.setMinimumWidth(200)
+        self.sentenceLabel.setTextInteractionFlags(Qt.TextSelectableByMouse)
 
         self.language_button = QPushButton("english")
-
         self.language_button.clicked.connect(self.reverse)
+        self.language_button.setMaximumWidth(80)
 
         back_button = QPushButton("back")
         back_button.clicked.connect(self.number_minus_one_func)
+        back_button.setMaximumWidth(80)
 
         middle_layout.addWidget(self.sentenceLabel)
         middle_layout.addWidget(self.language_button)
@@ -165,6 +170,9 @@ class MainWindow(QMainWindow):
 
     # * Events
     def mouseReleaseEvent(self, event):
+        print("mouse released")
+        if self.sentenceLabel.hasSelectedText():
+            print(self.sentenceLabel.selectedText())
         pass
         """if event.button() == Qt.MouseButton.LeftButton:
             self.label.setText("Left")
