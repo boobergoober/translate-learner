@@ -40,14 +40,18 @@ number = 0
 
 def return_russian():
     global number
-    number +=1
-    print(number)
-    return parsed_l[number]
+    strin = parsed_l[list[number]]
+    return strin
 
 def return_english():
     global number
-    print(number)
-    return translated_l[number]
+    strin = translated_l[list[number]]
+    number +=1
+    return strin
+
+def number_minus_one():
+    global number
+    number -=1
 
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -82,7 +86,6 @@ class MainWindow(QMainWindow):
     def switch_window_to0(self):
         self.current_layout.setCurrentIndex(0)
 
-
     def createfirstwindow(self):
         midget = QWidget()
         label = QLabel("Text") # Text
@@ -90,7 +93,7 @@ class MainWindow(QMainWindow):
         hLayout = QHBoxLayout()
         self.first_button = QPushButton("profile 1") 
         hLayout.addWidget(self.first_button)
- 
+
         self.first_button.clicked.connect(self.switch_window_to1) # self.button.released.connect(); self.windowTitleChanged.connect(); self.input.textChanged.connect(); etc
 
         layout = QVBoxLayout(midget)
@@ -110,9 +113,13 @@ class MainWindow(QMainWindow):
 
         self.language_button.clicked.connect(self.reverse)
 
+        back_button = QPushButton("back")
+        back_button.clicked.connect(self.number_minus_one_func)
+
         middle_layout.addWidget(self.sentenceLabel)
         middle_layout.addWidget(self.language_button)
-        
+        middle_layout.addWidget(back_button)
+
         button = QPushButton("profile 0")
 
         button.clicked.connect(self.switch_window_to0)
@@ -120,6 +127,15 @@ class MainWindow(QMainWindow):
         layout.addLayout(middle_layout)
         layout.addWidget(button)
         self.current_layout.addWidget(bridget)
+
+    def number_minus_one_func(self):
+        number_minus_one()
+        if self.language_button.text() == "english":
+            self.sentenceLabel.setText(return_english())
+            self.language_button.setText("russian")
+        elif self.language_button.text() == "russian": 
+            self.sentenceLabel.setText(return_russian())
+            self.language_button.setText("english")
 
     # * Slots1
     def dialog(self, checked):
@@ -140,7 +156,7 @@ class MainWindow(QMainWindow):
 
     def reverse(self):
         print("reversing?")
-        if self.language_button.text() == "english":  
+        if self.language_button.text() == "english":
             self.sentenceLabel.setText(return_english())
             self.language_button.setText("russian")
         elif self.language_button.text() == "russian":  
