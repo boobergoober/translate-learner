@@ -49,6 +49,8 @@ for word in word_parsed:
 for word in word_translated:
     words_en.append(word)
 
+print(words_en)
+
 list2 = []
 for number in range(lines_count):
     gen_number = random.randint(0, lines_count)
@@ -187,26 +189,40 @@ class MainWindow(QMainWindow):
         self.sentenceLabel.setMinimumWidth(200)
         self.sentenceLabel.setTextInteractionFlags(Qt.TextSelectableByMouse)
 
-        self.language_button = QPushButton("english")
-        self.language_button.clicked.connect(self.reverse)
-        self.language_button.setMaximumWidth(80)
+        self.word_button = QPushButton("next")
+        self.word_button.setMaximumWidth(80)
+
+        #four button options
+        self.option_one = QPushButton()
+        self.option_two = QPushButton()
+        self.option_three = QPushButton()
+        self.option_four = QPushButton()
+
+        self.randomplusrealbuttons()
+
+        grid_layout = QGridLayout()
+        grid_layout.addWidget(self.option_one, 0, 0)
+        grid_layout.addWidget(self.option_two, 0, 1)
+        grid_layout.addWidget(self.option_three, 1, 0)
+        grid_layout.addWidget(self.option_four, 1, 1)
 
         back_button = QPushButton("back")
-        back_button.clicked.connect(self.number_minus_one_func)
+        back_button.clicked.connect(self.word_minus_one)
         back_button.setMaximumWidth(80)
 
         middle_layout.addWidget(self.sentenceLabel)
-        middle_layout.addWidget(self.language_button)
-        middle_layout.addWidget(back_button)
 
         button = QPushButton("profile 0")
 
-        button_layout = QHBoxLayout()
+        button_layout = QHBoxLayout()   #its called button layout but its basically the bottom layout
         button_layout.addWidget(button)
+        button_layout.addWidget(self.word_button)
+        button_layout.addWidget(back_button)
 
         button.clicked.connect(self.switch_window_to0)
 
         layout.addLayout(middle_layout)
+        layout.addLayout(grid_layout)
         layout.addLayout(button_layout)
         self.current_layout.addWidget(thidget)
 
@@ -243,6 +259,27 @@ class MainWindow(QMainWindow):
         elif self.language_button.text() == "russian":  
             self.sentenceLabel.setText(return_russian())
             self.language_button.setText("english")
+
+    def word_minus_one(self):
+        print("doin' smth sir")
+
+    def verifyoptions(self):
+        print("verifying options, nuh uh, played ya")
+
+    def randomplusrealbuttons(self):
+        buttons = [self.option_one,self.option_two,self.option_three,self.option_four]
+        realint = random.randint(0,3)
+        realbutton = buttons[realint]
+        buttons.pop(realint)
+
+        for button in buttons:
+            wordint = random.randint(0,lines_count)
+            random_word = words_en[wordint]
+            print(random_word)
+            button.setText(random_word)
+
+        realbutton.setText(return_english_word())
+        print("completed?")
 
     # * Events
     def mouseReleaseEvent(self, event):
