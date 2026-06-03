@@ -39,3 +39,4 @@ word_text.close()
 
 #I do apoligize that part of this code was written by chatGPT. Actually the most important (async and stuff) part was. Well, just chat would be a lie. It was a combination of a stackoverflow copy pasted code, with a layer of correction GPT on top. So he just read more stackoverflow articles than I did. I'm still disappointed in myself.
 #as proud as I am of my resilience, I do NOT have the brainpower to figure this entire googletrans library today. TT I just want to get this stuff translated man. I should probably look into this later on.
+#took like 15mins to translate everything so be careful lol
