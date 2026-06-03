@@ -15,12 +15,19 @@ from PySide6.QtWidgets import QWidget, QPushButton, QLabel, QLineEdit, QDialog, 
 
 parsed = open("tchekov_parsed.txt", "r")
 translated = open("tchekov_translated.txt", "r")
+word_parsed = open("tchekov_parsed_words.txt", "r")
+word_translated = open("tchekov_translated_words.txt", "r")
 
 lines_count = 0
 parsed_l = []
+translated_l = []
+
 for line in parsed:
     parsed_l.append(line)
     lines_count +=1
+
+for line in translated:
+    translated_l.append(line)
 
 lines_count-1
 list = []
@@ -31,11 +38,25 @@ for number in range(lines_count):
         gen_number = random.randint(0, lines_count)
     list.append(gen_number)
 
-translated_l = []
+lines_count = 0
 
-for line in translated:
-    translated_l.append(line)
+words_en = []
+words_ru = []
+for word in word_parsed:
+    words_ru.append(word)
+    lines_count += 1
 
+for word in word_translated:
+    words_en.append(word)
+
+list2 = []
+for number in range(lines_count):
+    gen_number = random.randint(0, lines_count)
+    while gen_number in list2:
+        gen_number = random.randint(0, lines_count)
+    list2.append(gen_number)
+
+word_number = 0
 number = 0
 
 def return_russian():
@@ -43,10 +64,22 @@ def return_russian():
     strin = parsed_l[list[number]]
     return strin
 
+def return_russian_word():
+    global word_number
+    strin = words_ru[list2[word_number]]
+    print(strin)
+    return strin
+
 def return_english():
     global number
     strin = translated_l[list[number]]
     number +=1
+    return strin
+
+def return_english_word():
+    global word_number
+    strin = words_en[list2[word_number]]
+    word_number += 1
     return strin
 
 def number_minus_one():
@@ -72,6 +105,7 @@ class MainWindow(QMainWindow):
 
         self.createfirstwindow()
         self.createsecondwindow()
+        self.createthirdwindow()
         #first window is midget
         
 
@@ -80,6 +114,9 @@ class MainWindow(QMainWindow):
 
     # ---------------------------------------------------------------------------- #
     
+    def switch_window_to2(self):
+        self.current_layout.setCurrentIndex(2)
+
     def switch_window_to1(self):
         self.current_layout.setCurrentIndex(1)
 
@@ -88,15 +125,18 @@ class MainWindow(QMainWindow):
 
     def createfirstwindow(self):
         midget = QWidget()
-        label = QLabel("To read text out loud select it with your mouse and click anywhere on the window")
+        label = QLabel("read the russian text and if you want to re-read it click go back")
         label.setWordWrap(True)
         label.setAlignment(Qt.AlignCenter)
         hLayout = QHBoxLayout()
-        self.first_button = QPushButton("profile 1") 
-        hLayout.addWidget(self.first_button)
+        first_button = QPushButton("profile 1") 
+        second_button = QPushButton("profile 2")
+        hLayout.addWidget(first_button)
+        hLayout.addWidget(second_button)
 
-        self.first_button.clicked.connect(self.switch_window_to1) # self.button.released.connect(); self.windowTitleChanged.connect(); self.input.textChanged.connect(); etc
-
+        first_button.clicked.connect(self.switch_window_to1) # self.button.released.connect(); self.windowTitleChanged.connect(); self.input.textChanged.connect(); etc
+        second_button.clicked.connect(self.switch_window_to2) # self.button.released.connect(); self.windowTitleChanged.connect(); self.input.textChanged.connect(); etc
+        
         layout = QVBoxLayout(midget)
         layout.addWidget(label)
         layout.addLayout(hLayout)
@@ -127,11 +167,48 @@ class MainWindow(QMainWindow):
 
         button = QPushButton("profile 0")
 
+        button_layout = QHBoxLayout()
+        button_layout.addWidget(button)
+
         button.clicked.connect(self.switch_window_to0)
 
         layout.addLayout(middle_layout)
-        layout.addWidget(button)
+        layout.addLayout(button_layout)
         self.current_layout.addWidget(bridget)
+
+    def createthirdwindow(self):
+        thidget = QWidget()
+        layout = QVBoxLayout(thidget)
+        middle_layout = QHBoxLayout()
+
+        self.sentenceLabel = QLabel(return_russian_word())
+        self.sentenceLabel.setAlignment(Qt.AlignCenter)
+        self.sentenceLabel.setWordWrap(True)
+        self.sentenceLabel.setMinimumWidth(200)
+        self.sentenceLabel.setTextInteractionFlags(Qt.TextSelectableByMouse)
+
+        self.language_button = QPushButton("english")
+        self.language_button.clicked.connect(self.reverse)
+        self.language_button.setMaximumWidth(80)
+
+        back_button = QPushButton("back")
+        back_button.clicked.connect(self.number_minus_one_func)
+        back_button.setMaximumWidth(80)
+
+        middle_layout.addWidget(self.sentenceLabel)
+        middle_layout.addWidget(self.language_button)
+        middle_layout.addWidget(back_button)
+
+        button = QPushButton("profile 0")
+
+        button_layout = QHBoxLayout()
+        button_layout.addWidget(button)
+
+        button.clicked.connect(self.switch_window_to0)
+
+        layout.addLayout(middle_layout)
+        layout.addLayout(button_layout)
+        self.current_layout.addWidget(thidget)
 
     def number_minus_one_func(self):
         number_minus_one()
@@ -160,7 +237,6 @@ class MainWindow(QMainWindow):
         dialog.exec()
 
     def reverse(self):
-        print("reversing?")
         if self.language_button.text() == "english":
             self.sentenceLabel.setText(return_english())
             self.language_button.setText("russian")
@@ -170,10 +246,8 @@ class MainWindow(QMainWindow):
 
     # * Events
     def mouseReleaseEvent(self, event):
-        print("mouse released")
         if self.sentenceLabel.hasSelectedText():
             print(self.sentenceLabel.selectedText())
-        pass
         """if event.button() == Qt.MouseButton.LeftButton:
             self.label.setText("Left")
         else:
