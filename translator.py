@@ -1,6 +1,8 @@
 from googletrans import LANGUAGES
 from googletrans import Translator
 
+print("here")
+
 async def translate_text(to_be_translated):
     translator = Translator()
     return await translator.translate(to_be_translated, dest="en", src="ru")
@@ -10,7 +12,7 @@ text = open("tchekov_parsed.txt", "r")
 word_results = open("tchekov_translated_words.txt", "w")
 word_text = open("tchekov_parsed_words.txt", "r")
 
-
+print("now here")
 
 async def main():
     for sentence in text:
@@ -19,6 +21,7 @@ async def main():
         results.write(translated.text)
         results.write("\n")
     for word in word_text:
+        print(word)
         translated = await translate_text(word)
         word_results.write(translated.text)
         word_results.write("\n")
