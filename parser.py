@@ -5,6 +5,7 @@ print("this script works, helloworld!")
 txt = open("tchekov-old-age.txt", "r")
 
 all_sentences = []
+all_words = []
 counter = 0
 point_counter = 0
 last_point = 0
@@ -12,9 +13,14 @@ three_pointer = 0
 four_pointer = 0
 
 _string = ""
+word = ""
 for char in txt.read():
     counter += 1
     _string += char
+    word += char
+    if " " in word:
+        all_words.append(word)
+        word = ""
     if "\n" in _string:
         _string = ""
     elif "?" in _string or "!" in _string:
@@ -53,7 +59,39 @@ for char in txt.read():
 txt.close()
 
 print(three_pointer, " ", four_pointer)
-print(all_sentences)
+print(all_words)
+
+final_words = [] #i swear this is not supposed to be this dramatic lol
+
+wrd = open("tchekov_parsed_words.txt", "w")
+for word in all_words:
+    word = word.strip()
+    if word == ",":
+        continue
+    actual_word = ""
+    word = word.replace("\n", "")
+    for char in word:
+        if char == ".":
+            continue
+        elif char == "—":
+            continue
+        elif char == ",":
+            continue
+        else:
+            actual_word += char
+    if len(actual_word)<1:
+        continue
+    if actual_word in final_words:
+        continue
+    final_words.append(actual_word)
+    print(actual_word)
+    wrd.write(actual_word)
+    wrd.write("\n")
+
+print(final_words)
+
+wrd.close()
+
 
 f = open("tchekov_parsed.txt", "w")
 for sentence in all_sentences:
