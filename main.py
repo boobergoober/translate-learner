@@ -91,8 +91,12 @@ def number_minus_one():
 class MainWindow(QMainWindow):
     def __init__(self):
         # ---------------------------------------------------------------------------- #
+        self.buttons_options = []
+        self.wins = 0
+        #GUI:
+
         super().__init__()
-        self.setWindowTitle("GUI Cheatsheet")
+        self.setWindowTitle("GUI")
         self.setMinimumSize(300, 300)
         self.setMouseTracking(True)
         # self.setFixedSize(QSize(400, 300)) # .setMinimumSize(), .setMaximumSize()
@@ -169,7 +173,7 @@ class MainWindow(QMainWindow):
 
         button = QPushButton("profile 0")
 
-        button_layout = QHBoxLayout()
+        button_layout = QVBoxLayout()
         button_layout.addWidget(button)
 
         button.clicked.connect(self.switch_window_to0)
@@ -183,20 +187,26 @@ class MainWindow(QMainWindow):
         layout = QVBoxLayout(thidget)
         middle_layout = QHBoxLayout()
 
-        self.sentenceLabel = QLabel(return_russian_word())
-        self.sentenceLabel.setAlignment(Qt.AlignCenter)
-        self.sentenceLabel.setWordWrap(True)
-        self.sentenceLabel.setMinimumWidth(200)
-        self.sentenceLabel.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        self.wordLabel = QLabel("")
+        self.wordLabel.setAlignment(Qt.AlignCenter)
+        self.wordLabel.setWordWrap(True)
+        self.wordLabel.setMinimumWidth(200)
+        self.wordLabel.setTextInteractionFlags(Qt.TextSelectableByMouse)
 
         self.word_button = QPushButton("next")
         self.word_button.setMaximumWidth(80)
+        self.word_button.clicked.connect(self.randomplusrealbuttons)
 
         #four button options
         self.option_one = QPushButton()
         self.option_two = QPushButton()
         self.option_three = QPushButton()
         self.option_four = QPushButton()
+
+        self.option_one.clicked.connect(self.verifybutton_optionsone)
+        self.option_two.clicked.connect(self.verifybutton_optionstwo)
+        self.option_three.clicked.connect(self.verifybutton_optionsthree)
+        self.option_four.clicked.connect(self.verifybutton_optionsfour)
 
         self.randomplusrealbuttons()
 
@@ -210,14 +220,14 @@ class MainWindow(QMainWindow):
         back_button.clicked.connect(self.word_minus_one)
         back_button.setMaximumWidth(80)
 
-        middle_layout.addWidget(self.sentenceLabel)
+        middle_layout.addWidget(self.wordLabel)
 
         button = QPushButton("profile 0")
 
         button_layout = QHBoxLayout()   #its called button layout but its basically the bottom layout
         button_layout.addWidget(button)
         button_layout.addWidget(self.word_button)
-        button_layout.addWidget(back_button)
+        #button_layout.addWidget(back_button)
 
         button.clicked.connect(self.switch_window_to0)
 
@@ -254,7 +264,8 @@ class MainWindow(QMainWindow):
 
     def reverse(self):
         if self.language_button.text() == "english":
-            self.sentenceLabel.setText(return_english())
+            sentence = return_english()
+            self.sentenceLabel.setText(sentence)
             self.language_button.setText("russian")
         elif self.language_button.text() == "russian":  
             self.sentenceLabel.setText(return_russian())
@@ -263,16 +274,20 @@ class MainWindow(QMainWindow):
     def word_minus_one(self):
         print("doin' smth sir")
 
-    def verifyoptions(self):
-        print("verifying options, nuh uh, played ya")
-
     def randomplusrealbuttons(self):
-        buttons = [self.option_one,self.option_two,self.option_three,self.option_four]
-        realint = random.randint(0,3)
-        realbutton = buttons[realint]
-        buttons.pop(realint)
+        self.option_one.setStyleSheet("background-color: none")
+        self.option_two.setStyleSheet("background-color: none")
+        self.option_three.setStyleSheet("background-color: none")
+        self.option_four.setStyleSheet("background-color: none")
 
-        for button in buttons:
+        self.wordLabel.setText(return_russian_word())
+
+        self.buttons_options = [self.option_one,self.option_two,self.option_three,self.option_four]
+        realint = random.randint(0,3)
+        realbutton = self.buttons_options[realint]
+        self.buttons_options.pop(realint)
+
+        for button in self.buttons_options:
             wordint = random.randint(0,lines_count)
             random_word = words_en[wordint]
             print(random_word)
@@ -280,6 +295,39 @@ class MainWindow(QMainWindow):
 
         realbutton.setText(return_english_word())
         print("completed?")
+
+    def verifybutton_optionsone(self):
+        if self.option_one not in self.buttons_options:
+            self.wins += 1
+        self.verifybutton_options()
+
+    def verifybutton_optionstwo(self):
+        if self.option_two not in self.buttons_options:
+            self.wins += 1
+        self.verifybutton_options()
+
+    def verifybutton_optionsthree(self):
+        if self.option_three not in self.buttons_options:
+            self.wins += 1
+        self.verifybutton_options()
+
+    def verifybutton_optionsfour(self):
+        if self.option_four not in self.buttons_options:
+            self.wins += 1
+        self.verifybutton_options()
+
+    def verifybutton_options(self):
+        if self.option_one not in self.buttons_options:
+            self.option_one.setStyleSheet("background-color: green")
+        if self.option_two not in self.buttons_options:
+            self.option_two.setStyleSheet("background-color: green")
+        if self.option_three not in self.buttons_options:
+            self.option_three.setStyleSheet("background-color: green")
+        if self.option_four not in self.buttons_options:
+            self.option_four.setStyleSheet("background-color: green")
+        for button in self.buttons_options:
+            button.setStyleSheet("background-color: red")
+        self.setWindowTitle(f"wins: {self.wins}")
 
     # * Events
     def mouseReleaseEvent(self, event):
