@@ -4,35 +4,44 @@ from googletrans import Translator
 print("here")
 
 async def translate_text(to_be_translated):
-    translator = Translator()
-    return await translator.translate(to_be_translated, dest="en", src="ru")
+        translator = Translator()
+        return await translator.translate(to_be_translated, dest="en", src="ru")
 
-results = open("tchekov_translated.txt", "w")
-text = open("tchekov_parsed.txt", "r")
-word_results = open("tchekov_translated_words.txt", "w")
-word_text = open("tchekov_parsed_words.txt", "r")
+class Translator_class():
 
-print("now here")
+    def __init__(self):
+        self.results = ""
+        self.text = ""
+        self.word_results = ""
+        self.word_text = ""
 
-async def main():
-    for sentence in text:
-        print(sentence)
-        translated = await translate_text(sentence)
-        results.write(translated.text)
-        results.write("\n")
-    for word in word_text:
-        print(word)
-        translated = await translate_text(word)
-        word_results.write(translated.text)
-        word_results.write("\n")
+    def set_file_name(self, file):
+        self.results = open(f"{file}_translated.txt", "w")
+        self.text = open(f"{file}_parsed.txt", "r")
+        self.word_results = open(f"{file}_translated_words.txt", "w")
+        self.word_text = open(f"{file}_parsed_words.txt", "r")
 
-import asyncio
-asyncio.run(main())
+    print("now here")
 
-results.close()
-text.close()
-word_results.close()
-word_text.close()
+    async def main(self):
+        for sentence in self.text:
+            print(sentence)
+            translated = await translate_text(sentence)
+            self.results.write(translated.text)
+            self.results.write("\n")
+        for word in self.word_text:
+            print(word)
+            translated = await translate_text(word)
+            self.word_results.write(translated.text)
+            self.word_results.write("\n")
+
+    async def close(self):
+        self.results.close()
+        self.text.close()
+        self.word_results.close()
+        self.word_text.close()
+
+
 
 #suppose I am looking forward to reading lord of the rings. Am currently waiting for it to stop translating. My parser spat some weird shit out lol.
 #Ok holy moly 180lines is alot. It just keeps on going!
