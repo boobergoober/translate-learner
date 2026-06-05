@@ -4,6 +4,8 @@
 
 import sys
 import random
+import asyncio
+import translator
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtWidgets import QApplication, QMainWindow
 from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout, QGridLayout, QStackedLayout
@@ -112,14 +114,17 @@ class MainWindow(QMainWindow):
         self.createfirstwindow()
         self.createsecondwindow()
         self.createthirdwindow()
+        self.createfourthwindow()
         #first window is midget
         
 
         #second window is briget
         self.current_layout.setCurrentIndex(0)
 
-    # ---------------------------------------------------------------------------- #
-    
+    # ---------------------------------------------------------------------------- #    
+    def switch_window_to3(self):
+        self.current_layout.setCurrentIndex(3)
+
     def switch_window_to2(self):
         self.current_layout.setCurrentIndex(2)
 
@@ -128,7 +133,7 @@ class MainWindow(QMainWindow):
 
     def switch_window_to0(self):
         self.current_layout.setCurrentIndex(0)
-
+    
     def createfirstwindow(self):
         midget = QWidget()
         label = QLabel("read the russian text and if you want to re-read it click go back")
@@ -137,12 +142,15 @@ class MainWindow(QMainWindow):
         hLayout = QHBoxLayout()
         first_button = QPushButton("profile 1") 
         second_button = QPushButton("profile 2")
+        third_button = QPushButton("profile 3")
         hLayout.addWidget(first_button)
         hLayout.addWidget(second_button)
+        hLayout.addWidget(third_button)
 
         first_button.clicked.connect(self.switch_window_to1) # self.button.released.connect(); self.windowTitleChanged.connect(); self.input.textChanged.connect(); etc
         second_button.clicked.connect(self.switch_window_to2) # self.button.released.connect(); self.windowTitleChanged.connect(); self.input.textChanged.connect(); etc
-        
+        third_button.clicked.connect(self.switch_window_to3)
+
         layout = QVBoxLayout(midget)
         layout.addWidget(label)
         layout.addLayout(hLayout)
@@ -235,6 +243,33 @@ class MainWindow(QMainWindow):
         layout.addLayout(grid_layout)
         layout.addLayout(button_layout)
         self.current_layout.addWidget(thidget)
+
+    def createfourthwindow(self):
+        fourjet = QWidget()
+        
+        input_layout = QHBoxLayout()
+
+        label = QLabel("give file name:")
+        label.setWordWrap(True)
+        label.setAlignment(Qt.AlignCenter)
+        self.input_file_name = QLineEdit()
+
+        input_layout.addWidget(label)
+        input_layout.addWidget(self.input_file_name)
+        
+        hLayout = QHBoxLayout()
+        first_button = QPushButton("profile 0") 
+        second_button = QPushButton("translate")
+        hLayout.addWidget(first_button)
+        hLayout.addWidget(second_button)
+
+        first_button.clicked.connect(self.switch_window_to0) # self.button.released.connect(); self.windowTitleChanged.connect(); self.input.textChanged.connect(); etc
+        second_button.clicked.connect(self.translate_file) # self.button.released.connect(); self.windowTitleChanged.connect(); self.input.textChanged.connect(); etc        
+
+        layout = QVBoxLayout(fourjet)
+        layout.addLayout(input_layout)
+        layout.addLayout(hLayout)
+        self.current_layout.addWidget(fourjet)
 
     def number_minus_one_func(self):
         number_minus_one()
@@ -329,6 +364,22 @@ class MainWindow(QMainWindow):
             button.setStyleSheet("background-color: red")
         self.setWindowTitle(f"wins: {self.wins}")
 
+    def translate_file(self):
+        self.file_name = self.input_file_name.text()
+        if self.file_name == "":
+            print("please input valid filename")
+            return
+        main = translator.Translator_class()
+        try: 
+            main.set_file_name(self.file_name)
+        except:
+            print("filename does not exist or is not compatible")
+        try:
+            asyncio.run(main.main())
+        except:
+            print("google translate error")
+            main.close()
+        
     # * Events
     def mouseReleaseEvent(self, event):
         if self.sentenceLabel.hasSelectedText():
@@ -364,3 +415,10 @@ for number in list:
 
 parsed.close()
 translated.close()"""
+
+
+main = translator.Translator_class()
+
+main.set_file_name()
+asyncio.run(main.main())
+main.close()
