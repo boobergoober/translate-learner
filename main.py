@@ -4,6 +4,7 @@
 
 import sys
 import random
+import parserprogram
 import asyncio
 import translator
 from PySide6.QtCore import QSize, Qt
@@ -259,12 +260,12 @@ class MainWindow(QMainWindow):
         
         hLayout = QHBoxLayout()
         first_button = QPushButton("profile 0") 
-        second_button = QPushButton("translate")
+        translate_button = QPushButton("translate")
         hLayout.addWidget(first_button)
-        hLayout.addWidget(second_button)
+        hLayout.addWidget(translate_button)
 
         first_button.clicked.connect(self.switch_window_to0) # self.button.released.connect(); self.windowTitleChanged.connect(); self.input.textChanged.connect(); etc
-        second_button.clicked.connect(self.translate_file) # self.button.released.connect(); self.windowTitleChanged.connect(); self.input.textChanged.connect(); etc        
+        translate_button.clicked.connect(self.parse_file) # self.button.released.connect(); self.windowTitleChanged.connect(); self.input.textChanged.connect(); etc        
 
         layout = QVBoxLayout(fourjet)
         layout.addLayout(input_layout)
@@ -364,8 +365,30 @@ class MainWindow(QMainWindow):
             button.setStyleSheet("background-color: red")
         self.setWindowTitle(f"wins: {self.wins}")
 
-    def translate_file(self):
+    def parse_file(self):
+        print("parsa!!")
         self.file_name = self.input_file_name.text()
+        print(self.file_name)
+        if self.file_name == "":
+            print("please input valid filename")
+            return
+        epic_fail = False
+        try:
+            parser = parserprogram.Parser_Class()
+        except:
+            print("parser initation failed")
+        try:
+            parser.parse_text(self.file_name)
+        except:
+            epic_fail = True
+            print("something went wrong with the parser")
+        try:
+            if epic_fail == False:
+                self.translate_file()
+        except:
+            print("translator went kaboom rico")
+
+    def translate_file(self):
         if self.file_name == "":
             print("please input valid filename")
             return
