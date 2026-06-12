@@ -445,5 +445,3 @@ main = translator.Translator_class()
 main.set_file_name()
 asyncio.run(main.main())
 main.close()
-
-print("hello")
