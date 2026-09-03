@@ -310,7 +310,13 @@ class MainWindow(QMainWindow):
     def word_minus_one(self):
         print("doin' smth sir")
 
+    addScore = True
+
     def randomplusrealbuttons(self):
+
+        global addScore
+        addScore = True
+        
         self.option_one.setStyleSheet("background-color: none")
         self.option_two.setStyleSheet("background-color: none")
         self.option_three.setStyleSheet("background-color: none")
@@ -328,31 +334,39 @@ class MainWindow(QMainWindow):
             random_word = words_en[wordint]
             print(random_word)
             button.setText(random_word)
-
+        
         realbutton.setText(return_english_word())
         print("completed?")
 
     def verifybutton_optionsone(self):
-        if self.option_one not in self.buttons_options:
+        if self.option_one not in self.buttons_options and addScore==True:
             self.wins += 1
+        else: print("victor already shown!!")
         self.verifybutton_options()
 
     def verifybutton_optionstwo(self):
-        if self.option_two not in self.buttons_options:
+        if self.option_two not in self.buttons_options and addScore==True:
             self.wins += 1
+        else: print("victor already shown!!")
         self.verifybutton_options()
 
     def verifybutton_optionsthree(self):
-        if self.option_three not in self.buttons_options:
+        if self.option_three not in self.buttons_options and addScore==True:
             self.wins += 1
+        else: print("victor already shown!!")
         self.verifybutton_options()
 
     def verifybutton_optionsfour(self):
-        if self.option_four not in self.buttons_options:
+        if self.option_four not in self.buttons_options and addScore==True:
             self.wins += 1
+        else: print("victor already shown!!")
         self.verifybutton_options()
 
     def verifybutton_options(self):
+
+        global addScore
+        addScore = False
+        
         if self.option_one not in self.buttons_options:
             self.option_one.setStyleSheet("background-color: green")
         if self.option_two not in self.buttons_options:
